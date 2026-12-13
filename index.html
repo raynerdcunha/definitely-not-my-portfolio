@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="robots" content="noindex, nofollow" />
 <title>404 — Site Under Construction</title>
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;800&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #0a0a0f;
@@ -18,7 +17,7 @@
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font-family: 'Space Mono', monospace;
+    font-family: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -29,7 +28,7 @@
     overflow-x: hidden;
   }
   .glitch {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Syne', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 800;
     font-size: clamp(80px, 22vw, 240px);
     line-height: 0.9;
@@ -70,7 +69,7 @@
     100% { clip-path: inset(70% 0 5% 0); transform: translate(4px, -3px); }
   }
   h2 {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Syne', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
     font-weight: 800;
     font-size: clamp(18px, 3vw, 28px);
     margin: 20px 0 10px;
@@ -174,33 +173,25 @@
       95: 'Thunderstorm', 96: 'Thunderstorm w/ hail', 99: 'Severe thunderstorm'
     };
 
-    fetch('https://ipapi.co/json/')
-      .then(r => r.json())
-      .then(loc => {
-        const region = [loc.city, loc.region, loc.country_name].filter(Boolean).join(', ');
-        regionEl.textContent = region || 'Unknown';
-        if (loc.latitude && loc.longitude) {
-          return fetch(`https://api.open-meteo.com/v1/forecast?latitude=${loc.latitude}&longitude=${loc.longitude}&current=temperature_2m,weather_code`)
-            .then(r => r.json())
-            .then(w => {
-              const t = w.current?.temperature_2m;
-              const code = w.current?.weather_code;
-              const desc = weatherCodes[code] || 'Unknown';
-              weatherEl.textContent = t !== undefined ? `${t}°C, ${desc}` : desc;
-            });
-        }
-      })
-      .catch(() => {
-        regionEl.textContent = 'Unavailable';
-        weatherEl.textContent = 'Unavailable';
-      });
+    fetch('/api/info')
+.then(r => r.json())
+.then(d => {
+regionEl.textContent = d.region || 'Unknown';
+if (d.weather) {
+const desc = weatherCodes[d.weather.code] || 'Unknown';
+weatherEl.textContent = d.weather.temp !== undefined ? d.weather.temp + '°C, ' + desc : desc;
+} else {
+weatherEl.textContent = 'Unavailable';
+}
+countEl.textContent = d.count !== null && d.count !== undefined ? '#' + d.count : '#???';
+})
+.catch(() => {
+regionEl.textContent = 'Unavailable';
+weatherEl.textContent = 'Unavailable';
+countEl.textContent = '#???';
+});
 
-    fetch('https://abacus.jasoncameron.dev/hit/rayner-dcunha-portfolio/visits')
-      .then(r => r.json())
-      .then(d => { countEl.textContent = '#' + d.value; })
-      .catch(() => { countEl.textContent = '#???'; });
-
-    // easter egg 1: click the 404 to swap the glitch colours
+// easter egg 1: click the 404 to swap the glitch colours
     const glitchEl = document.querySelector('.glitch');
     const palettes = [
       ['#ff3366', '#33e0ff'],
@@ -328,4 +319,4 @@
     document.querySelector('.panel').addEventListener('click', runShow);
   </script>
 </body>
-</html>
+</html>

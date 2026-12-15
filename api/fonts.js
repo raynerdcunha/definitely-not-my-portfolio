@@ -1,6 +1,6 @@
 const CSS_URL = 'https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;800&display=swap';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
-const FILE_RE = /^s\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\.woff2$/;
+const FILE_RE = /^s\/[A-Za-z0-9_-]+\/[A-Za-z0-9_-]+\/[A-Za-z0-9_.-]+\.woff2$/;
 const PARAM_RE = /[?&]f=([^&]+)/;
 
 module.exports = async function handler(req, res) {

@@ -28,7 +28,8 @@ favicon.ico    tab icon
 images/        toast.svg, the recipe card used in this README
 api/info.js    GET only; returns region, weather and visit count as JSON
 api/fonts.js   GET only; proxies the Space Mono and Syne Google Fonts CSS and files
-Makefile       serve and dev targets
+tests/          Node test suite for api/ and index.html
+Makefile       serve, dev, test, clean and help targets (run make help)
 README.md      this file
 ```
 
@@ -41,4 +42,6 @@ README.md      this file
 
 - `make serve` runs `python3 -m http.server 8000`. Python 3 is required.
 - `make dev` runs `npx vercel dev`, which serves the page and the `api/` functions together. Node.js is required.
+- `make test` runs the test suite with the Node built-in test runner. Node.js is required.
+- `make clean` removes the local `.vercel` output.
 - Deploy: import the repository into Vercel. There is no build step. `index.html` is served as a static file and `api/` is deployed as serverless functions.

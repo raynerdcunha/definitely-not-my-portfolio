@@ -127,7 +127,7 @@ test('encoded dot-dot in the first segment is rejected with 400 and no upstream 
   assert.equal(f.calls.length, 0);
 });
 
-test('dot-dot in a middle segment is rejected with 400 and no upstream call', { todo: 'api/fonts.js on origin/main accepts ".." in a middle segment; the pattern allows dots there' }, async () => {
+test('dot-dot in a middle segment is rejected with 400 and no upstream call', async () => {
   const f = fetchWith(upstream);
   const res = mockResponse();
   await handler(request('GET', '/api/fonts?f=s/a/../b.woff2'), res);
@@ -135,7 +135,7 @@ test('dot-dot in a middle segment is rejected with 400 and no upstream call', { 
   assert.equal(f.calls.length, 0);
 });
 
-test('single-dot middle segment is rejected with 400 and no upstream call', { todo: 'api/fonts.js on origin/main accepts "." in a middle segment; the pattern allows dots there' }, async () => {
+test('single-dot middle segment is rejected with 400 and no upstream call', async () => {
   const f = fetchWith(upstream);
   const res = mockResponse();
   await handler(request('GET', '/api/fonts?f=s/a/./b.woff2'), res);
@@ -143,7 +143,7 @@ test('single-dot middle segment is rejected with 400 and no upstream call', { to
   assert.equal(f.calls.length, 0);
 });
 
-test('encoded dot-dot in a middle segment is rejected with 400 and no upstream call', { todo: 'api/fonts.js on origin/main accepts an encoded ".." in a middle segment' }, async () => {
+test('encoded dot-dot in a middle segment is rejected with 400 and no upstream call', async () => {
   const f = fetchWith(upstream);
   const res = mockResponse();
   await handler(request('GET', '/api/fonts?f=s%2Fa%2F..%2Fb.woff2'), res);

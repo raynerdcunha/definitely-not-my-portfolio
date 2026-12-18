@@ -66,9 +66,11 @@ test('requests without sec-fetch-site are served', async () => {
 test('response has exactly region, weather and count, and is not cached', async () => {
   const { res } = await run(request('GET', '/api/info', GEO), upstream());
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(Object.keys(res.body).sort(), ['count', 'region', 'weather']);
+  assert.deepEqual(Object.keys(res.body).sort(), ['city', 'count', 'countryCode', 'region', 'weather']);
   assert.deepEqual(res.body, {
-    region: 'Testville, Testshire, Germany',
+    city: 'Testville',
+    region: 'Testshire',
+    countryCode: 'DE',
     weather: { temp: 3.5, code: 3 },
     count: 42
   });
@@ -90,7 +92,7 @@ test('percent-encoded header values are decoded', async () => {
     request('GET', '/api/info', { 'x-vercel-ip-city': 'S%C3%A3o%20Paulo' }),
     upstream()
   );
-  assert.equal(res.body.region, 'São Paulo');
+  assert.equal(res.body.city, 'São Paulo');
 });
 
 test('without coordinates no weather request is made and weather is null', async () => {
@@ -101,13 +103,15 @@ test('without coordinates no weather request is made and weather is null', async
   assert.equal(res.statusCode, 200);
   assert.equal(calls.some((u) => u.startsWith(METEO)), false);
   assert.equal(res.body.weather, null);
-  assert.equal(res.body.region, 'Testville');
+  assert.equal(res.body.city, 'Testville');
 });
 
-test('without any location headers region is null', async () => {
+test('without any location headers the location fields are null', async () => {
   const { res } = await run(request('GET', '/api/info', {}), upstream());
   assert.equal(res.statusCode, 200);
+  assert.equal(res.body.city, null);
   assert.equal(res.body.region, null);
+  assert.equal(res.body.countryCode, null);
   assert.equal(res.body.weather, null);
   assert.equal(res.body.count, 42);
 });
@@ -118,7 +122,7 @@ test('upstream network failures still return 200 with null weather and count', a
   };
   const { res } = await run(request('GET', '/api/info', GEO), failing);
   assert.equal(res.statusCode, 200);
-  assert.deepEqual(res.body, { region: 'Testville, Testshire, Germany', weather: null, count: null });
+  assert.deepEqual(res.body, { city: 'Testville', region: 'Testshire', countryCode: 'DE', weather: null, count: null });
 });
 
 test('non-OK upstream responses become null values', async () => {

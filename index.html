@@ -174,10 +174,18 @@
       95: 'Thunderstorm', 96: 'Thunderstorm w/ hail', 99: 'Severe thunderstorm'
     };
 
+    function placeName(d) {
+      let country = d.countryCode || '';
+      try {
+        country = new Intl.DisplayNames(['en'], { type: 'region' }).of(country) || country;
+      } catch (e) {}
+      return [d.city, d.region, country].filter(Boolean).join(', ') || 'Unknown';
+    }
+
     fetch('/api/info')
 .then(r => r.json())
 .then(d => {
-regionEl.textContent = d.region || 'Unknown';
+regionEl.textContent = placeName(d);
 if (d.weather) {
 const desc = weatherCodes[d.weather.code] || 'Unknown';
 weatherEl.textContent = d.weather.temp !== undefined ? d.weather.temp + '°C, ' + desc : desc;
